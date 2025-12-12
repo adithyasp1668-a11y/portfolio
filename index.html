@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style >
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f7f7f7;
+}
+header {
+    background: #111;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+section {
+    padding: 40px;
+}
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #222;
+    color: white;
+}
+.hero img {
+    width: 150px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+footer {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+    color: white;
+}
+button {
+    background: #ff5722;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+button:hover {
+    background: #e64a19;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <img src="adithya.jpg" alt="Profile Photo">
+    <h1>Hello, I'm <b>Adithya S P</b></h1>
+    <p>Web Developer | Student | Tech Enthusias | Vlsi enthisisast | Java-DSA</p>
+    <button onclick="location.href='#contact'">Hire Me</button>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>I am a passionate web developer and student. I love building websites and learning new technologies. also i worked in vlsi skill</p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="card">
+        HTML, CSS, JavaScript, React, Node.js, Git, UI Design, Java-dsa, Sql, Vlsi
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="card">
+        <h3>Portfolio Website</h3>
+        <p>A Personal Game(Stone,Paper,Scissor) built with HTML, CSS, JS.</p>
+        <a href="file:///C:/Users/ashik/OneDrive/Desktop/spc%20game/index.html">Project 1</a>
+          <p>AI Disease Predictor built with HTML, CSS, JS.</p>
+        <a href="file:///C:/Users/ashik/OneDrive/Desktop/desease%20predictor/index.html">Project 2</a>
+          <p>RF Noice Mapping built with (many API Stuff) HTML, CSS, JS.</p>
+        <a href="file:///C:/Users/ashik/OneDrive/Desktop/noice%20web/index.html">Project 3</a>
+           <p>Smart Pill Website To Contral Arduino </p>
+        <a href="file:///C:/Users/ashik/OneDrive/Desktop/pill/pillbox-backend/public/index.html">Project 4</a>
+        
+    </div>
+
+ 
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <div class="card">
+        <p>Email: adithyasp1668@gmail.com</p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/adithya-s-p-066628357/">LinkdIn acc</a></p>
+        <p>GitHub: <a href="https://github.com/adithyasp1668-a11y">GitHub acc</a></p>
+    </div>
+</section>
+
+<footer>
+    © 2025 Adithya S P | All Rights Reserved
+</footer>
+<script src="script.js">
+// Smooth scrolling for navigation links
+document.querySelectorAll("nav a").forEach(link => {
+  link.addEventListener("click", function(event) {
+    event.preventDefault();
+    const section = document.querySelector(this.getAttribute("href"));
+    section.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+
+// Typing effect in hero section
+const text = ["Web Developer", "Student", "Tech Enthusiast"];
+let index = 0;
+let charIndex = 0;
+
+function typeEffect() {
+  const typingText = document.querySelector("#typing-text");
+
+  if (charIndex < text[index].length) {
+    typingText.textContent += text[index].charAt(charIndex);
+    charIndex++;
+    setTimeout(typeEffect, 100);
+  } else {
+    setTimeout(eraseEffect, 1000);
+  }
+}
+
+function eraseEffect() {
+  const typingText = document.querySelector("#typing-text");
+
+  if (charIndex > 0) {
+    typingText.textContent = text[index].substring(0, charIndex - 1);
+    charIndex--;
+    setTimeout(eraseEffect, 60);
+  } else {
+    index = (index + 1) % text.length;
+    setTimeout(typeEffect, 500);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  typeEffect();
+});
+
+
+// Hire me button -> Redirect to WhatsApp or email
+document.getElementById("hireBtn").addEventListener("click", () => {
+    window.location.href = "adithyasp1668@gmail.com";
+});
+</script>
+</body>
+</html>
